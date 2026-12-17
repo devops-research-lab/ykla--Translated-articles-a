@@ -17,7 +17,7 @@ jobs:
     - name: Run autocorrect fix
       run: yarn autocorrect --fix **/*.md
     - name: Markdown add spaces
-      uses: peter-evans/create-pull-request@v7
+      uses: peter-evans/create-pull-request@v8
       with:
         commit-message: Markdown add spaces
         labels: Markdown
