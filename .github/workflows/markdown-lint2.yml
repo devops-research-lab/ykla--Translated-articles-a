@@ -1,26 +1,22 @@
 name: 🔗 markdownlint-cli2 语法检查
-
-# Disable automatic runs
-on: [workflow_dispatch]
-
 jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: DavidAnson/markdownlint-cli2-action@v20
-        with:
-          config: '.github/.markdownlint.json'
-          fix: true
-          globs: '**/*.md'
-
-      - name: markdownlint cli2 RP
-        if: failure()
-        uses: peter-evans/create-pull-request@v7
-        with:
-          commit-message: "Markdown 格式化"
-          labels: "Markdown"
-          delete-branch: true
-          title: markdownlint
-          body: |
-            格式化——Markdown
+    - uses: actions/checkout@v5
+    - uses: DavidAnson/markdownlint-cli2-action@v20
+      with:
+        config: .github/.markdownlint.json
+        fix: true
+        globs: '**/*.md'
+    - name: markdownlint cli2 RP
+      if: failure()
+      uses: peter-evans/create-pull-request@v7
+      with:
+        commit-message: Markdown 格式化
+        labels: Markdown
+        delete-branch: true
+        title: markdownlint
+        body: 格式化——Markdown
+'on':
+  workflow_dispatch: null
