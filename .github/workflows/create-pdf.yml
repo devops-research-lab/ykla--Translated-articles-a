@@ -106,7 +106,7 @@ jobs:
           '
         token: ${{ secrets.GITHUB_TOKEN }}
     - name: 更新 Release 说明
-      uses: actions/github-script@v7
+      uses: actions/github-script@v9
       with:
         script: "const release = await github.rest.repos.getReleaseByTag({\n  owner: context.repo.owner,\n  repo: context.repo.repo,\n  tag: process.env.RELEASE_TAG\n});\n\nawait github.rest.repos.updateRelease({\n  owner: context.repo.owner,\n  repo: context.repo.repo,\n  release_id: release.data.id,\n  body: process.env.CHANGES_CONTENT\n});\n"
 'on':
