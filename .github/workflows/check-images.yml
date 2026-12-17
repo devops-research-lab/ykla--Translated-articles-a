@@ -14,7 +14,7 @@ jobs:
       run: "pip install regex\npython .github/scripts/check_images.py\n\n# 判断报告是否存在且不为空\nif [ -s image-report.md ]; then\n  echo \"report_exists=1\" >> $GITHUB_OUTPUT\nelse\n  echo \"report_exists=0\" >> $GITHUB_OUTPUT\nfi\n"
     - name: Create Issue
       if: steps.image-check.outputs.report_exists == '1'
-      uses: peter-evans/create-issue-from-file@v5
+      uses: peter-evans/create-issue-from-file@v6
       with:
         token: ${{ secrets.GITHUB_TOKEN }}
         title: 图片检查报告
